@@ -26,7 +26,7 @@ export function Footer() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p className="text-[clamp(3rem,12vw,9rem)] font-bold leading-none tracking-[-0.06em] text-chrome">{BRAND_NAME}</p>
           <nav aria-label="Liens légaux" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/50">
-            <a href="/confidentialite.html" className="hover:text-white">Confidentialité</a>
+            <a href="confidentialite.html" className="hover:text-white">Confidentialité</a>
             <a href="#top" className="hover:text-white">Haut de page ↑</a>
           </nav>
         </div>
