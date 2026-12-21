@@ -125,3 +125,85 @@ export const OFFER_CARDS: OfferCard[] = [
     footnote: { label: "Jouer comporte des risques", url: "https://www.joueurs-info-service.fr/" },
   },
 ];
+
+/* ─────────────────────────────────────────────────────────────
+ *  RÉSEAUX — barre latérale, section « Communauté », pied de page
+ *  url vide = bouton grisé « Bientôt ». N'inscrivez que vos vrais liens.
+ * ───────────────────────────────────────────────────────────── */
+
+export type SocialId = "discord" | "youtube" | "x" | "twitch" | "instagram" | "tiktok" | "kick";
+
+export type Social = {
+  id: SocialId;
+  label: string;
+  /** Une ligne qui dit ce qu'on y trouve. */
+  desc: string;
+  url: string;
+};
+
+export const SOCIALS: Social[] = [
+  { id: "discord", label: "Discord", desc: "Le salon de la commu, les annonces en premier", url: "" },
+  { id: "youtube", label: "YouTube", desc: "Les sessions en vidéo, les rediffs", url: "" },
+  { id: "x", label: "X / Twitter", desc: "Les annonces au fil de l'eau", url: "" },
+];
+
+export function socialUrl(id: SocialId): string | null {
+  return safeHttps(SOCIALS.find((s) => s.id === id)?.url);
+}
+
+/** Bloc Discord de la section « Communauté ». Pas de chiffres inventés : ajoutez-en seulement s'ils sont réels. */
+export const COMMUNITY = {
+  title: "Le serveur Discord",
+  perks: [
+    { title: "Annonces", text: "Les nouveautés et les liens passent ici en premier." },
+    { title: "Salons", text: "On discute des sessions, on partage ses parties." },
+    { title: "Entraide", text: "Une question sur un site ou un dépôt ? Quelqu'un répond." },
+    { title: "Jeu responsable", text: "Un salon dédié, avec les numéros d'aide épinglés." },
+  ],
+  note: "Gratuit · réservé aux 18 ans et plus",
+};
+
+/* ─────────────────────────────────────────────────────────────
+ *  VIDÉOS YOUTUBE
+ *  id = les 11 caractères après « watch?v= ». La vidéo ne se charge
+ *  qu'au clic (youtube-nocookie), rien n'est envoyé à Google avant.
+ *  thumb (facultatif) = image locale dans /public, ex. "videos/ma-video.webp".
+ * ───────────────────────────────────────────────────────────── */
+
+export type Video = { id: string; title: string; meta?: string; thumb?: string };
+
+export const YOUTUBE_CHANNEL_URL = "";
+export const YOUTUBE_VIDEOS: Video[] = [];
+
+export function validVideos(): Video[] {
+  return YOUTUBE_VIDEOS.filter((v) => /^[\w-]{11}$/.test(v.id));
+}
+
+/* ─────────────────────────────────────────────────────────────
+ *  OPÉRATION PROMOTIONNELLE (facultative)
+ *  Ne la remplissez que si l'opération est réelle : lot réellement
+ *  remis, dates fixées, organisateur identifié, règlement publié.
+ *  Sans règlement (rulesUrl), le bloc ne s'affiche pas.
+ *  Le compte à rebours est calculé sur endsAt, rien n'est simulé.
+ * ───────────────────────────────────────────────────────────── */
+
+export type Promotion = {
+  kicker: string; // ex. "Concours de Noël"
+  prize: string; // ex. "Une console" — nom générique, pas de visuel de marque sans autorisation
+  prizeSub?: string; // ex. "à gagner"
+  prizeImage?: string; // image libre de droits dans /public
+  endsAt: string; // ISO, ex. "2026-12-24T20:00:00+01:00"
+  condition: string; // conditions de participation, en clair
+  resultNote?: string; // ex. "Tirage filmé, résultat publié le 25 décembre"
+  rulesUrl: string; // règlement complet (obligatoire)
+  ctaLabel: string;
+  ctaUrl?: string;
+};
+
+export const PROMOTION: Promotion | null = null;
+
+export function activePromotion(): Promotion | null {
+  const p = PROMOTION as Promotion | null;
+  if (!p || !p.rulesUrl.trim() || Number.isNaN(Date.parse(p.endsAt))) return null;
+  return p;
+}

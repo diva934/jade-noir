@@ -6,13 +6,12 @@ import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { useCapabilities } from './hooks/useCapabilities'
 import { Intro } from './components/Intro'
 import { Cursor } from './components/Cursor'
-import { Header } from './components/Header'
+import { Sidebar, SIDEBAR_W } from './components/Sidebar'
 import { Hero } from './components/Hero'
-import { Ticker } from './components/Ticker'
 import { OfferCards } from './components/OfferCards'
-import { Maison } from './components/Maison'
-import { Rituel } from './components/Rituel'
-import { Access } from './components/Access'
+import { Videos, VideoPlayer } from './components/Videos'
+import { Hub } from './components/Hub'
+import { Community } from './components/Community'
 import { Footer } from './components/Footer'
 import './three/shared'
 
@@ -51,16 +50,18 @@ export default function App() {
         </a>
         <Intro onDone={start} />
         <Cursor />
-        <Header show={started} />
-        <main id="main">
-          <Hero start={started} />
-          <Ticker />
-          <OfferCards />
-          <Maison />
-          <Rituel />
-          <Access />
-        </main>
-        <Footer />
+        <Sidebar show={started} />
+        <div className={SIDEBAR_W}>
+          <main id="main">
+            <Hero start={started} />
+            <OfferCards />
+            <Videos />
+            <Hub />
+            <Community />
+          </main>
+          <Footer />
+        </div>
+        <VideoPlayer />
       </div>
     </LazyMotion>
   )

@@ -1,27 +1,8 @@
 import { useId, useRef, useState, type PointerEvent } from 'react'
 import { AnimatePresence, m, useMotionValue, useSpring } from 'framer-motion'
-import { OFFER_CARDS, safeHttps, type CardIcon, type OfferCard } from '../config/site'
+import { OFFER_CARDS, safeHttps, type OfferCard } from '../config/site'
+import { Icon } from './Icon'
 import { ExternalCta } from './ExternalCta'
-
-/* ───────── Pictogrammes (traits fins, currentColor) ───────── */
-const PATHS: Record<CardIcon, string> = {
-  lock: 'M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13zM12 15v2.5',
-  bolt: 'M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z',
-  shield: 'M12 2.8 4.5 5.6v6c0 4.6 3.1 8.1 7.5 9.6 4.4-1.5 7.5-5 7.5-9.6v-6zM8.8 12l2.2 2.2 4.4-4.4',
-  ticket: 'M3.5 7.5h17v3a2 2 0 0 0 0 3.6v3.4h-17v-3.4a2 2 0 0 0 0-3.6zM14.5 7.5v10',
-  clock: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
-  info: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 11v5.5M12 7.8v.2',
-  play: 'M4 5.5h16v13H4zM10 9.2v5.6l4.6-2.8z',
-  heart: 'M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z',
-  check: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM8.3 12.2l2.6 2.6 4.9-5.2',
-}
-function Icon({ name, className = 'h-5 w-5' }: { name: CardIcon; className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <path d={PATHS[name]} />
-    </svg>
-  )
-}
 
 /* ───────── Thèmes ───────── */
 const THEME = {
@@ -257,15 +238,9 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
 /** Section « Plateformes » : deux grandes cartes indépendantes, configurées dans src/config/site.ts. */
 export function OfferCards() {
   return (
-    <section id="plateformes" className="relative px-3 pb-24 pt-16 sm:px-5 md:px-8 md:pb-36 md:pt-24" aria-labelledby="plateformes-title">
+    <section id="plateformes" className="relative scroll-mt-20 px-3 pb-20 pt-4 sm:px-5 md:px-8 md:pb-28" aria-labelledby="plateformes-title">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-10 mx-auto h-[70%] max-w-6xl bg-[radial-gradient(ellipse_at_center,rgba(100,39,181,.35),transparent_65%)] blur-2xl" />
-      <div className="relative mx-auto mb-12 max-w-3xl text-center md:mb-16">
-        <p data-reveal className="eyebrow mb-5 justify-center">01 — Plateformes</p>
-        <h2 id="plateformes-title" data-lines className="display text-[clamp(3rem,7.5vw,6.2rem)]">
-          <span className="block overflow-hidden"><span className="block">Deux portes,</span></span>
-          <span className="block overflow-hidden pb-[0.12em]"><span className="serif-i block text-[0.8em] text-neon-grad">à vous de choisir.</span></span>
-        </h2>
-      </div>
+      <h2 id="plateformes-title" className="sr-only">Les offres</h2>
       <div className="relative mx-auto grid max-w-[1180px] grid-cols-1 gap-12 md:gap-7 lg:grid-cols-2">
         {OFFER_CARDS.map((c, i) => (
           <Card key={c.id} card={c} index={i} />
