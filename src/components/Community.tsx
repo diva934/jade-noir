@@ -21,9 +21,7 @@ export function Community() {
             <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(100,39,181,.7),transparent)] blur-xl" />
             <img src="img/chip2.webp" alt="" aria-hidden loading="lazy" className="pointer-events-none absolute -right-10 bottom-4 hidden w-60 rotate-12 opacity-90 animate-[bob_6.5s_ease-in-out_infinite] md:block" />
             <div style={{ ['--i' as string]: 2 }} className="rv relative flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-violet animate-[flotte_4s_ease-in-out_infinite] shadow-[0_10px_30px_-8px_#6427B5]">
-                <Icon name="discord" className="h-6 w-6" stroke={1.8} />
-              </span>
+              <img src="logos/discord.webp" alt="Discord" width={64} height={64} className="h-16 w-16 -rotate-6 drop-shadow-[0_12px_14px_rgba(0,0,0,.5)] animate-[flotte_4s_ease-in-out_infinite]" />
               <p className="text-2xl font-extrabold md:text-3xl">{COMMUNITY.title}</p>
             </div>
             <ul className="relative mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2 md:max-w-[34rem]">

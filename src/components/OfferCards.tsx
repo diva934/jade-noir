@@ -26,7 +26,7 @@ const THEME = {
 
 function Logo({ card }: { card: OfferCard }) {
   const t = THEME[card.theme]
-  if (card.logo.src) return <img src={card.logo.src} alt={card.logo.alt} className="max-h-[96px] max-w-[72%] object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,.5)] md:max-h-[112px]" />
+  if (card.logo.src) return <img src={card.logo.src} alt={card.logo.alt} className="max-h-[84px] max-w-[62%] object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,.5)] md:max-h-[100px]" />
   return (
     <span className="relative inline-block -rotate-[4deg]">
       <span aria-hidden className={`absolute inset-0 translate-x-[3px] translate-y-[4px] bg-clip-text text-transparent ${t.text} opacity-70 blur-[1px]`} style={{ WebkitBackgroundClip: 'text' }}>
@@ -165,14 +165,25 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
               </ul>
             )}
 
+            {/* Moyens de paiement */}
+            {card.payments && card.payments.length > 0 && (
+              <ul style={d(7)} className="rv mt-6 flex flex-wrap justify-center gap-1.5" aria-label={`Paiement : ${card.payments.map((p) => p.alt).join(', ')}`}>
+                {card.payments.map((p) => (
+                  <li key={p.src} className="grid h-7 w-11 place-items-center rounded-[5px] bg-black/55 px-1.5 shadow-[0_4px_10px_-4px_rgba(0,0,0,.6),0_0_0_1px_rgba(255,255,255,.14)]">
+                    <img src={p.src} alt={p.alt} loading="lazy" className="max-h-[15px] w-auto object-contain" />
+                  </li>
+                ))}
+              </ul>
+            )}
+
             {/* Bouton principal */}
-            <div style={d(7)} className="rv mt-8">
+            <div style={d(8)} className="rv mt-8">
               <ExternalCta size="lg" accent={t.accent} label={card.cta.label} url={card.cta.url || undefined} />
             </div>
 
             {/* Boutons secondaires */}
             {card.secondary && card.secondary.length > 0 && (
-              <div style={d(8)} className="rv mt-5 flex flex-wrap justify-center gap-2.5">
+              <div style={d(9)} className="rv mt-5 flex flex-wrap justify-center gap-2.5">
                 {card.secondary.map((s, i) => {
                   const cls =
                     'inline-flex h-11 items-center gap-2 rounded-xl border border-white/20 bg-black/30 px-3 text-[13px] font-bold sm:px-4 sm:text-sm text-snow/90 backdrop-blur-sm transition-all duration-200 hover:border-[rgb(var(--acc)/0.8)] hover:text-snow hover:shadow-[0_0_20px_-4px_rgb(var(--acc)/0.8)]'
@@ -222,12 +233,12 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
 
       {card.footnote &&
         (card.footnote.url ? (
-          <a href={card.footnote.url} target="_blank" rel="noopener noreferrer" style={d(9)} className="rv group inline-flex items-center gap-2 text-[15px] font-semibold text-snow/55 transition-colors hover:text-snow">
+          <a href={card.footnote.url} target="_blank" rel="noopener noreferrer" style={d(10)} className="rv group inline-flex items-center gap-2 text-[15px] font-semibold text-snow/55 transition-colors hover:text-snow">
             {card.footnote.label}
             <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
           </a>
         ) : (
-          <p style={d(9)} className="rv text-[15px] font-semibold text-snow/55">{card.footnote.label}</p>
+          <p style={d(10)} className="rv text-[15px] font-semibold text-snow/55">{card.footnote.label}</p>
         ))}
     </div>
   )

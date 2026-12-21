@@ -79,6 +79,8 @@ export type OfferCard = {
   columns: { icon?: CardIcon; label: string; value: string; sub?: string }[];
   /** Petites pastilles sous les colonnes. */
   chips?: string[];
+  /** Logos des moyens de paiement (rangée avant le bouton). N'affichez que ceux réellement acceptés par la plateforme. */
+  payments?: { src: string; alt: string }[];
   /** Bouton principal. url vide = utilise EXTERNAL_URL ; aucune URL = bouton désactivé. */
   cta: { label: string; url?: string };
   /** Boutons secondaires : ouvrent un encart d'information, ou un lien si url est renseignée. */
@@ -98,6 +100,10 @@ export const OFFER_CARDS: OfferCard[] = [
       { label: "Connexion", value: "HTTPS", sub: "chiffrée" },
     ],
     chips: ["Vérifiez la loi de votre pays", "Conditions du site partenaire"],
+    payments: [
+      { src: "logos/mastercard.webp", alt: "Mastercard" },
+      { src: "logos/applepay-blanc.webp", alt: "Apple Pay" },
+    ],
     cta: { label: "Accéder au site" },
     secondary: [
       { icon: "info", label: "Conditions", info: "Les conditions d'utilisation applicables sont celles du site partenaire. Lisez-les avant de créer un compte." },
@@ -109,7 +115,7 @@ export const OFFER_CARDS: OfferCard[] = [
     id: "carte-2",
     theme: "blue",
     badge: { icon: "shield", label: "18+ uniquement" },
-    logo: { alt: "Logo partenaire", text: "Partenaire" },
+    logo: { src: "logos/stake-blanc.webp", alt: "Stake", text: "Stake" },
     headline: { accent: "0", main: "Traceur", tag: "Sur cette page" },
     columns: [
       { icon: "lock", label: "Connexion", value: "HTTPS" },

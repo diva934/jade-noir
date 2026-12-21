@@ -33,7 +33,7 @@ function Group({ label, aside, children }: { label: string; aside?: ReactNode; c
   )
 }
 
-function Item({ href, icon, label, tag, tagTone = 'violet', onNav, active, shine }: { href: string; icon: IconName; label: string; tag?: string; tagTone?: 'pink' | 'blue' | 'violet'; onNav?: () => void; active?: boolean; shine?: boolean }) {
+function Item({ href, icon, label, tag, tagTone = 'violet', onNav, active, shine, logo }: { href: string; icon: IconName; label: string; tag?: string; tagTone?: 'pink' | 'blue' | 'violet'; onNav?: () => void; active?: boolean; shine?: boolean; logo?: string }) {
   const tone = { pink: 'bg-neon/15 text-[#ff7cc8]', blue: 'bg-electric/15 text-electric', violet: 'bg-violet/30 text-violet-200' }[tagTone]
   const ext = /^https?:/.test(href)
   return (
@@ -45,7 +45,7 @@ function Item({ href, icon, label, tag, tagTone = 'violet', onNav, active, shine
         className={`flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[15px] font-medium transition-colors duration-200 ${active ? 'border border-violet/70 bg-violet/25 text-snow' : 'text-snow/80 hover:bg-snow/[0.05] hover:text-snow'}`}
       >
         <Icon name={icon} className="h-[18px] w-[18px] shrink-0 text-snow/60" />
-        <span className="min-w-0 flex-1 truncate">{label}</span>
+        <span className="min-w-0 flex-1 truncate">{logo ? <img src={logo} alt={label} className="h-[18px] w-auto" /> : label}</span>
         {tag && <span className={`${shine ? 'brille ' : ''}shrink-0 rounded-md px-2 py-0.5 text-[11.5px] font-semibold ${tone}`}>{tag}</span>}
       </a>
     </li>
@@ -79,7 +79,7 @@ function NavContent({ onNav }: { onNav?: () => void }) {
 
       <Group label="Offres" aside={<a href="#plateformes" onClick={onNav} className="text-[12px] text-snow/50 hover:text-snow">Tout voir</a>}>
         {OFFER_CARDS.map((c) => (
-          <Item key={c.id} href="#plateformes" icon={c.theme === 'pink' ? 'bolt' : 'shield'} label={c.logo.text} tag={`${c.headline.accent} ${c.headline.main}`.trim()} tagTone={c.theme} onNav={onNav} />
+          <Item key={c.id} href="#plateformes" icon={c.theme === 'pink' ? 'bolt' : 'shield'} label={c.logo.text} logo={c.logo.src} tag={`${c.headline.accent} ${c.headline.main}`.trim()} tagTone={c.theme} onNav={onNav} />
         ))}
       </Group>
 
