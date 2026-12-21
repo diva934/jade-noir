@@ -41,6 +41,7 @@ function seo(siteUrl: string): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
+    base: './',
     plugins: [react(), tailwindcss(), seo(env.VITE_SITE_URL ?? '')],
     build: {
       target: 'es2022',
