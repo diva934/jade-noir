@@ -1,12 +1,13 @@
-/** Palette de l'univers Jade Noir (partagée entre CSS et 3D). */
+/** Palette de l'univers (partagée entre CSS et 3D) — violet, rose néon, bleu électrique. */
 export const C = {
-  ink: '#040605',
-  felt: '#06241a',
-  jade: '#0e8a5f',
-  jadeLight: '#2fe0a0',
-  jadeDeep: '#053d2b',
-  ivory: '#efeae0',
-  gold: '#c8ae78',
+  ink: '#090810',
+  felt: '#241044',
+  jade: '#6427B5', // couleur principale des jetons / cases (violet lumineux)
+  jadeLight: '#F52B9C', // accent néon (rose)
+  jadeDeep: '#241044', // violet profond
+  ivory: '#f6f3ff',
+  gold: '#d9b66a', // métal doré des frettes et liserés
   goldDeep: '#8a6e3a',
-  lacquer: '#0b0d0c',
+  blue: '#35BFFF',
+  lacquer: '#0c0a14',
 }

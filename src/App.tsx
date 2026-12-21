@@ -9,7 +9,7 @@ import { Cursor } from './components/Cursor'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Ticker } from './components/Ticker'
-import { Salons } from './components/Salons'
+import { OfferCards } from './components/OfferCards'
 import { Maison } from './components/Maison'
 import { Rituel } from './components/Rituel'
 import { Access } from './components/Access'
@@ -46,7 +46,7 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation} strict>
       <div className="grain relative">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-lg focus:bg-jade-light focus:px-4 focus:py-2 focus:text-ink">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-lg focus:bg-neon focus:px-4 focus:py-2 focus:text-ink">
           Aller au contenu
         </a>
         <Intro onDone={start} />
@@ -55,7 +55,7 @@ export default function App() {
         <main id="main">
           <Hero start={started} />
           <Ticker />
-          <Salons />
+          <OfferCards />
           <Maison />
           <Rituel />
           <Access />

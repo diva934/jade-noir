@@ -40,8 +40,8 @@ export function Cursor() {
     <>
       <m.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[200] grid place-items-center rounded-full border border-jade-light/70"
-        style={{ x: sx, y: sy, translateX: '-50%', translateY: '-50%', background: label ? 'rgba(47,224,160,.92)' : 'transparent' }}
+        className="pointer-events-none fixed left-0 top-0 z-[200] grid place-items-center rounded-full border border-neon/70"
+        style={{ x: sx, y: sy, translateX: '-50%', translateY: '-50%', background: label ? 'rgba(245,43,156,.92)' : 'transparent' }}
         animate={{ width: size, height: size, opacity: vis ? 1 : 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 26 }}
       >
@@ -53,7 +53,7 @@ export function Cursor() {
           )}
         </AnimatePresence>
       </m.div>
-      <m.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] h-1.5 w-1.5 rounded-full bg-jade-light" style={{ x, y, translateX: '-50%', translateY: '-50%' }} animate={{ opacity: vis && !label ? 1 : 0 }} />
+      <m.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] h-1.5 w-1.5 rounded-full bg-neon" style={{ x, y, translateX: '-50%', translateY: '-50%' }} animate={{ opacity: vis && !label ? 1 : 0 }} />
     </>
   )
 }

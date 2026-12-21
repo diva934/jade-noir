@@ -19,9 +19,9 @@ function make(key: string, w: number, h: number, draw: (g: CanvasRenderingContex
 
 export type ChipTone = 'jade' | 'black' | 'ivory'
 const tone = {
-  jade: { base: C.jade, deep: C.jadeDeep, stripe: C.ivory, inlay: '#0b6e4b' },
-  black: { base: '#121514', deep: '#050606', stripe: C.jadeLight, inlay: '#1b201e' },
-  ivory: { base: '#e9e3d6', deep: '#bdb5a3', stripe: C.jade, inlay: '#f4f0e7' },
+  jade: { base: C.jade, deep: C.jadeDeep, stripe: C.ivory, inlay: '#4a1a96' },
+  black: { base: '#120f1c', deep: '#06050a', stripe: C.jadeLight, inlay: '#1d1830' },
+  ivory: { base: '#f1eefa', deep: '#c9c2dc', stripe: C.blue, inlay: '#faf8ff' },
 }
 
 /** Face supérieure d'un jeton : anneaux, encoches et monogramme fictif. */
@@ -89,7 +89,7 @@ export function cardFace(rank: string, suit: '♠' | '♥' | '♦' | '♣') {
   return make(`card-${rank}${suit}`, 400, 560, (g, w, h) => {
     g.fillStyle = C.ivory
     g.fillRect(0, 0, w, h)
-    g.strokeStyle = 'rgba(14,138,95,.35)'
+    g.strokeStyle = 'rgba(100,39,181,.35)'
     g.lineWidth = 3
     g.strokeRect(18, 18, w - 36, h - 36)
     const ink = red ? '#b3262e' : '#101312'
@@ -113,12 +113,12 @@ export function cardFace(rank: string, suit: '♠' | '♥' | '♦' | '♣') {
   })
 }
 
-/** Dos de carte : motif guilloché émeraude. */
+/** Dos de carte : motif guilloché violet. */
 export function cardBack() {
   return make('card-back', 400, 560, (g, w, h) => {
     g.fillStyle = C.jadeDeep
     g.fillRect(0, 0, w, h)
-    g.strokeStyle = 'rgba(200,174,120,.55)'
+    g.strokeStyle = 'rgba(53,191,255,.5)'
     g.lineWidth = 1.2
     for (let i = -h; i < w + h; i += 16) {
       g.beginPath()
@@ -144,12 +144,12 @@ export function cardBack() {
   })
 }
 
-/** Plateau de roulette : 37 cases (émeraude / noir, zéro doré). */
+/** Plateau de roulette : 37 cases (violet / noir, zéro bleu). */
 export function wheelFace() {
   return make('wheel', 1024, 1024, (g, w) => {
     const r = w / 2
     g.translate(r, r)
-    g.fillStyle = '#0a0c0b'
+    g.fillStyle = '#0b0a12'
     g.beginPath()
     g.arc(0, 0, r, 0, Math.PI * 2)
     g.fill()
@@ -162,7 +162,7 @@ export function wheelFace() {
       g.moveTo(0, 0)
       g.arc(0, 0, r * 0.98, a0, a1)
       g.closePath()
-      g.fillStyle = i === 0 ? C.gold : i % 2 ? '#0d0f0e' : C.jade
+      g.fillStyle = i === 0 ? C.blue : i % 2 ? '#0e0c16' : C.jade
       g.fill()
       g.strokeStyle = C.gold
       g.lineWidth = 3
@@ -179,9 +179,9 @@ export function wheelFace() {
     }
     // cuvette intérieure
     const cone = g.createRadialGradient(0, 0, r * 0.1, 0, 0, r * 0.72)
-    cone.addColorStop(0, '#2a2418')
-    cone.addColorStop(0.55, '#14120d')
-    cone.addColorStop(1, '#070807')
+    cone.addColorStop(0, '#2a1650')
+    cone.addColorStop(0.55, '#140c26')
+    cone.addColorStop(1, '#07060c')
     g.fillStyle = cone
     g.beginPath()
     g.arc(0, 0, r * 0.72, 0, Math.PI * 2)
@@ -190,7 +190,7 @@ export function wheelFace() {
     g.lineWidth = 6
     g.stroke()
     // rayons décoratifs
-    g.strokeStyle = 'rgba(200,174,120,.35)'
+    g.strokeStyle = 'rgba(245,43,156,.35)'
     g.lineWidth = 2
     for (let i = 0; i < 4; i++) {
       g.rotate(Math.PI / 4)

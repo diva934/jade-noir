@@ -196,7 +196,7 @@ export function Chest({ open = 0.55, ...props }: G & { open?: number }) {
       <mesh position-y={0.4} rotation-x={-Math.PI / 2} material={M.glow}>
         <planeGeometry args={[1.7, 1.06]} />
       </mesh>
-      <pointLight position={[0, 0.9, 0]} color="#5fffc0" intensity={open * 6} distance={3} />
+      <pointLight position={[0, 0.9, 0]} color="#FF6EC4" intensity={open * 6} distance={3} />
       {/* couvercle pivotant sur l'arrière */}
       <group position={[0, 0.475, -0.62]} rotation-x={-open}>
         <group position={[0, 0, 0.62]}>

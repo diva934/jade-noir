@@ -41,12 +41,12 @@ export function Rituel() {
             <p data-reveal className="eyebrow mb-5">03 — Le rituel</p>
             <h2 id="rituel-title" data-lines className="display text-[clamp(3.2rem,7vw,6.4rem)]">
               <span className="block overflow-hidden"><span className="block">Trois gestes</span></span>
-              <span className="block overflow-hidden pb-[0.12em]"><span className="serif-i block text-[0.8em] text-jade">avant d’entrer.</span></span>
+              <span className="block overflow-hidden pb-[0.12em]"><span className="serif-i block text-[0.8em] text-neon-grad">avant d’entrer.</span></span>
             </h2>
           </div>
           <div className="hidden w-64 lg:block">
-            <div className="h-px w-full bg-ivory/15">
-              <div data-r-bar className="h-px w-full origin-left scale-x-0 bg-jade-light shadow-[0_0_10px_#2fe0a0]" />
+            <div className="h-px w-full bg-snow/15">
+              <div data-r-bar className="h-px w-full origin-left scale-x-0 bg-neon shadow-[0_0_10px_#F52B9C]" />
             </div>
           </div>
         </div>
@@ -55,15 +55,15 @@ export function Rituel() {
             <article
               key={s.n}
               data-reveal
-              className={`relative grid overflow-hidden rounded-[28px] border border-ivory/[0.08] p-7 md:p-10 lg:h-[56vh] lg:w-[min(64vw,880px)] lg:grid-cols-[1.1fr_1fr] lg:items-end ${i === 1 ? 'felt' : 'bg-[linear-gradient(160deg,#0b1510,#050806)]'}`}
+              className={`relative grid overflow-hidden rounded-[28px] border border-snow/[0.08] p-7 md:p-10 lg:h-[56vh] lg:w-[min(64vw,880px)] lg:grid-cols-[1.1fr_1fr] lg:items-end ${i === 1 ? 'felt' : 'bg-[linear-gradient(160deg,#160d2b,#0b0816)]'}`}
             >
-              <span aria-hidden className="display pointer-events-none absolute -top-[0.12em] right-4 text-[clamp(9rem,20vw,17rem)] text-transparent [-webkit-text-stroke:1px_rgba(239,234,224,.12)]">
+              <span aria-hidden className="display pointer-events-none absolute -top-[0.12em] right-4 text-[clamp(9rem,20vw,17rem)] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.12)]">
                 {s.n}
               </span>
               <div className="relative z-10 order-2 lg:order-1">
-                <span className="serif-i text-2xl text-gold">{s.n}</span>
+                <span className="serif-i text-2xl text-blue-grad">{s.n}</span>
                 <h3 className="display mt-2 text-[clamp(3rem,6vw,5.4rem)]">{s.title}</h3>
-                <p className="mt-4 max-w-sm text-base leading-relaxed text-ivory/65">{s.text}</p>
+                <p className="mt-4 max-w-sm text-base leading-relaxed text-snow/65">{s.text}</p>
               </div>
               <img data-r-art src={s.art} alt="" loading="lazy" className="relative order-1 mx-auto mb-6 w-[70%] max-w-[360px] drop-shadow-[0_30px_50px_rgba(0,0,0,.7)] lg:order-2 lg:mb-0 lg:w-full lg:self-center" />
             </article>

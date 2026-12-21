@@ -120,7 +120,7 @@ function Centerpiece({ rm, compact }: { rm: boolean; compact: boolean }) {
   )
 }
 
-/** Particules bokeh émeraude & champagne (un seul draw call). */
+/** Particules bokeh rose & bleu (un seul draw call). */
 function Bokeh({ count, rm }: { count: number; rm: boolean }) {
   const ref = useRef<THREE.Points>(null!)
   const mat = useMemo(
@@ -159,15 +159,15 @@ function Bokeh({ count, rm }: { count: number; rm: boolean }) {
     const pos = new Float32Array(count * 3)
     const s = new Float32Array(count)
     const c = new Float32Array(count * 3)
-    const jade = new THREE.Color('#38f0aa')
-    const gold = new THREE.Color('#e9cf95')
+    const violet = new THREE.Color('#F52B9C')
+    const gold = new THREE.Color('#35BFFF')
     // pseudo-aléatoire déterministe
     let seed = 7
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
     for (let i = 0; i < count; i++) {
       pos.set([(rnd() - 0.5) * 22, (rnd() - 0.5) * 12, -rnd() * 12 + 3], i * 3)
       s[i] = rnd()
-      const col = rnd() > 0.35 ? jade : gold
+      const col = rnd() > 0.35 ? violet : gold
       c.set([col.r, col.g, col.b], i * 3)
     }
     const g = new THREE.BufferGeometry()
@@ -228,7 +228,7 @@ function Scene({ quality, reducedMotion: rm, onReady }: Omit<Props, 'active'>) {
   return (
     <>
       <CameraRig rm={rm} />
-      <fog attach="fog" args={['#030504', 9, 22]} />
+      <fog attach="fog" args={['#07060d', 9, 22]} />
       <Studio res={high ? 256 : 128} />
       <Centerpiece rm={rm} compact={compact} />
       {list.map((it, i) => (

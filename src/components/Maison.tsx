@@ -34,15 +34,15 @@ export function Maison() {
   }, [])
 
   return (
-    <section id="maison" ref={root} className="relative overflow-hidden border-y border-ivory/[0.06] bg-night py-28 md:py-40" aria-labelledby="maison-title">
-      <div aria-hidden className="absolute -left-40 top-20 h-[620px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(14,138,95,.28),transparent)]" />
+    <section id="maison" ref={root} className="relative overflow-hidden border-y border-snow/[0.06] bg-night py-28 md:py-40" aria-labelledby="maison-title">
+      <div aria-hidden className="absolute -left-40 top-20 h-[620px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(100,39,181,.28),transparent)]" />
       <div className="relative mx-auto grid max-w-[1360px] gap-14 px-4 md:grid-cols-12 md:px-8">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-28">
             <p data-reveal className="eyebrow mb-6">02 — La maison</p>
             <h2 id="maison-title" data-lines className="display text-[clamp(3.4rem,7vw,6.6rem)]">
               <span className="block overflow-hidden"><span className="block">Le luxe</span></span>
-              <span className="block overflow-hidden pb-[0.12em]"><span className="serif-i block text-[0.8em] text-gold">du détail.</span></span>
+              <span className="block overflow-hidden pb-[0.12em]"><span className="serif-i block text-[0.8em] text-blue-grad">du détail.</span></span>
             </h2>
             <img data-m-art src="art/chips.webp" alt="" loading="lazy" className="mt-10 w-[78%] max-w-[440px] drop-shadow-[0_40px_60px_rgba(0,0,0,.7)]" />
           </div>
@@ -50,24 +50,24 @@ export function Maison() {
         <div className="md:col-span-7 md:pt-24">
           <p data-m-text className="text-[clamp(1.6rem,3.1vw,2.7rem)] font-medium leading-[1.18] tracking-[-0.02em]">
             {TEXT.split(' ').map((w, i) => (
-              <span key={i} data-m-word className={`inline-block ${['jeton,', 'bille,', 'feutre.'].includes(w) ? 'serif-i text-jade' : ''}`}>
+              <span key={i} data-m-word className={`inline-block ${['jeton,', 'bille,', 'feutre.'].includes(w) ? 'serif-i text-neon-grad' : ''}`}>
                 {w}&nbsp;
               </span>
             ))}
           </p>
-          <dl className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-ivory/[0.08] bg-ivory/[0.08]">
+          <dl className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-snow/[0.08] bg-snow/[0.08]">
             {FIGURES.map((f) => (
-              <div key={f.label} className="group relative bg-night p-6 transition-colors duration-500 hover:bg-[#0a1a12] md:p-8">
+              <div key={f.label} className="group relative bg-night p-6 transition-colors duration-500 hover:bg-[#1a1030] md:p-8">
                 <dt className="sr-only">{f.label}</dt>
                 <dd>
                   <span className="display flex items-baseline text-[clamp(4rem,9vw,7.5rem)] text-metal">
                     <span data-count={f.v}>{f.v}</span>
-                    {f.suffix && <span className="text-jade">{f.suffix}</span>}
+                    {f.suffix && <span className="text-neon-grad">{f.suffix}</span>}
                   </span>
-                  <span className="mt-2 block text-sm font-semibold uppercase tracking-[0.2em] text-ivory/80">{f.label}</span>
-                  <span className="serif-i mt-1 block text-ivory/45">{f.note}</span>
+                  <span className="mt-2 block text-sm font-semibold uppercase tracking-[0.2em] text-snow/80">{f.label}</span>
+                  <span className="serif-i mt-1 block text-snow/45">{f.note}</span>
                 </dd>
-                <span aria-hidden className="absolute right-5 top-5 h-2 w-2 rounded-full bg-jade-light/0 transition-colors duration-500 group-hover:bg-jade-light group-hover:shadow-[0_0_14px_#2fe0a0]" />
+                <span aria-hidden className="absolute right-5 top-5 h-2 w-2 rounded-full bg-neon/0 transition-colors duration-500 group-hover:bg-neon group-hover:shadow-[0_0_14px_#F52B9C]" />
               </div>
             ))}
           </dl>

@@ -33,10 +33,10 @@ export function Intro({ onDone }: { onDone: () => void }) {
       <div data-i-top className="absolute inset-x-0 top-0 h-1/2 bg-ink" />
       <div data-i-bot className="absolute inset-x-0 bottom-0 h-1/2 bg-ink" />
       <div data-i-content className="absolute inset-0 flex flex-col items-center justify-center gap-6">
-        <div data-i-chip className="grid h-20 w-20 place-items-center rounded-full border-[3px] border-dashed border-jade-light/80 bg-jade-deep shadow-[0_0_60px_rgba(47,224,160,.35)]" style={{ transformStyle: 'preserve-3d' }}>
-          <span className="serif-i text-3xl text-ivory">{BRAND.short}</span>
+        <div data-i-chip className="grid h-20 w-20 place-items-center rounded-full border-[3px] border-dashed border-neon/80 bg-plum shadow-[0_0_60px_rgba(245,43,156,.35)]" style={{ transformStyle: 'preserve-3d' }}>
+          <span className="serif-i text-3xl text-snow">{BRAND.short}</span>
         </div>
-        <div data-i-word className="display flex overflow-hidden text-2xl tracking-[0.3em] text-ivory">
+        <div data-i-word className="display flex overflow-hidden text-2xl tracking-[0.3em] text-snow">
           {[...BRAND.name.toUpperCase()].map((c, i) => (
             <span key={i} className="inline-block whitespace-pre">
               {c}
