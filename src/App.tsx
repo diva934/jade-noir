@@ -13,6 +13,7 @@ import { Videos, VideoPlayer } from './components/Videos'
 import { Hub } from './components/Hub'
 import { Community } from './components/Community'
 import { Footer } from './components/Footer'
+import { Snow } from './components/Snow'
 import './three/shared'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -48,10 +49,11 @@ export default function App() {
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-lg focus:bg-neon focus:px-4 focus:py-2 focus:text-ink">
           Aller au contenu
         </a>
+        <Snow />
         <Intro onDone={start} />
         <Cursor />
         <Sidebar show={started} />
-        <div className={SIDEBAR_W}>
+        <div className={`relative z-[1] ${SIDEBAR_W}`}>
           <main id="main">
             <Hero start={started} />
             <OfferCards />

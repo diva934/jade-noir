@@ -137,7 +137,7 @@ export function Hero({ start }: { start: boolean }) {
   return (
     <section id="top" ref={root} className="relative h-[100svh] min-h-[640px] overflow-hidden" aria-labelledby="hero-title">
       {/* Profondeur : halo néon, faisceau, grille de table */}
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_30%,#241044_0%,#0d0918_55%,#090810_80%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_28%,rgba(52,20,98,.55)_0%,rgba(20,10,40,.25)_50%,transparent_78%)]" />
       <div data-h-glow aria-hidden className="absolute left-1/2 top-[8%] h-[70vh] w-[90vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(245,43,156,.22),transparent)] blur-2xl" />
       <div aria-hidden className="absolute inset-x-0 top-0 h-[60vh] bg-[conic-gradient(from_180deg_at_50%_0%,transparent_160deg,rgba(220,200,255,.07)_180deg,transparent_200deg)]" />
       <div aria-hidden className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.035)_1px,transparent_1px)] [background-size:80px_80px] [mask-image:radial-gradient(ellipse_at_50%_60%,black_10%,transparent_65%)]" />
@@ -146,7 +146,6 @@ export function Hero({ start }: { start: boolean }) {
         <ObjectStage start={start} reducedMotion={caps.reducedMotion} />
       </div>
 
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38vh] bg-gradient-to-b from-transparent via-ink/70 to-ink" />
 
       {/* Texte */}
       <div className="pointer-events-none absolute inset-x-0 top-[76px] z-20 px-3 md:top-[84px] md:px-8">
