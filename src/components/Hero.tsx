@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useCapabilities } from '../hooks/useCapabilities'
 import { scrollState } from '../three/shared'
+import { ObjectStage } from './ObjectStage'
 import { ExternalCta } from './ExternalCta'
 import { MIN_AGE, activePromotion, safeHttps, validVideos, type Promotion } from '../config/site'
 import { Icon } from './Icon'
@@ -10,22 +11,6 @@ import { Bracket } from './Bracket'
 import { openVideo } from './Videos'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const loadScene = () => import('../three/HeroScene')
-const HeroScene = lazy(loadScene)
-
-/** Fallback sans WebGL : composition à partir des rendus statiques. */
-function StillLife() {
-  return (
-    <div aria-hidden className="absolute inset-0">
-      <img src="art/roulette.webp" alt="" className="absolute left-1/2 top-[12%] w-[min(76vw,400px)] -translate-x-1/2 drop-shadow-[0_40px_80px_rgba(245,43,156,.25)] md:top-[9%]" />
-      <img src="art/chips.webp" alt="" className="absolute -left-[6%] top-[22%] hidden w-[26vw] max-w-[380px] -rotate-12 md:block" />
-      <img src="art/dice.webp" alt="" className="absolute -right-[4%] top-[18%] hidden w-[22vw] max-w-[320px] rotate-6 md:block" />
-      <img src="art/cards.webp" alt="" className="absolute bottom-[8%] right-[6%] hidden w-[18vw] max-w-[280px] -rotate-6 opacity-70 blur-[1px] md:block" />
-    </div>
-  )
-}
-
 
 /** Bandeau « dernière vidéo » en haut du hero (affiché seulement si une vidéo est configurée). */
 function LatestVideo() {
@@ -128,25 +113,7 @@ function PromoBlock({ p }: { p: Promotion }) {
 export function Hero({ start }: { start: boolean }) {
   const caps = useCapabilities()
   const root = useRef<HTMLElement>(null)
-  const [active, setActive] = useState(true)
-  const [fontsOk, setFontsOk] = useState(false)
-  const use3D = caps.webgl
   const promo = activePromotion()
-
-  // Précharge le chunk 3D et les polices utilisées par les textures pendant le rideau
-  useEffect(() => {
-    if (use3D) loadScene()
-    Promise.all([
-      document.fonts.load('italic 600 40px "Fraunces Variable"'),
-      document.fonts.load('700 40px "Archivo Variable"'),
-    ]).finally(() => setFontsOk(true))
-  }, [use3D])
-
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '100px' })
-    if (root.current) io.observe(root.current)
-    return () => io.disconnect()
-  }, [])
 
   useLayoutEffect(() => {
     if (!start) return
@@ -176,15 +143,7 @@ export function Hero({ start }: { start: boolean }) {
       <div aria-hidden className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.035)_1px,transparent_1px)] [background-size:80px_80px] [mask-image:radial-gradient(ellipse_at_50%_60%,black_10%,transparent_65%)]" />
 
       <div className="absolute inset-0">
-        {use3D ? (
-          start && fontsOk ? (
-            <Suspense fallback={null}>
-              <HeroScene quality={caps.small || caps.coarse ? 'low' : 'high'} reducedMotion={caps.reducedMotion} active={active} />
-            </Suspense>
-          ) : null
-        ) : (
-          <StillLife />
-        )}
+        <ObjectStage start={start} reducedMotion={caps.reducedMotion} />
       </div>
 
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38vh] bg-gradient-to-b from-transparent via-ink/70 to-ink" />

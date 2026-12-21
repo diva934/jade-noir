@@ -19,7 +19,7 @@ export function Community() {
           {/* Discord */}
           <div data-reveal className="relative overflow-hidden rounded-3xl border border-violet/40 bg-[radial-gradient(120%_100%_at_0%_0%,#3b1a7a,#160b2e_55%,#0d0a1a)] p-6 md:p-9">
             <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(100,39,181,.7),transparent)] blur-xl" />
-            <img src="art/dice.webp" alt="" aria-hidden loading="lazy" className="pointer-events-none absolute -right-8 bottom-6 hidden w-56 rotate-12 opacity-80 md:block" />
+            <img src="img/chip2.webp" alt="" aria-hidden loading="lazy" className="pointer-events-none absolute -right-10 bottom-4 hidden w-60 rotate-12 opacity-90 md:block" />
             <div className="relative flex items-center gap-3">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-violet shadow-[0_10px_30px_-8px_#6427B5]">
                 <Icon name="discord" className="h-6 w-6" stroke={1.8} />
