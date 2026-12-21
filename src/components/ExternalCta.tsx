@@ -1,30 +1,22 @@
-import { getExternalUrl, PRESENTATION } from '../config/site'
-import { Arrow, GlowButton } from './GlowButton'
+import { ACCESS, getExternalUrl } from '../config/site'
+import { Bracket } from './Bracket'
 
-/**
- * Bouton d'accès externe.
- * Désactivé tant que EXTERNAL_URL n'est pas renseignée (src/config/site.ts).
- */
-export function ExternalCta({ variant = 'solid', label }: { variant?: 'solid' | 'ghost'; label?: string }) {
+/** Accès externe — désactivé tant que EXTERNAL_URL (src/config/site.ts) est vide. */
+export function ExternalCta({ size = 'md', label = ACCESS.cta, note = true }: { size?: 'md' | 'lg'; label?: string; note?: boolean }) {
   const url = getExternalUrl()
-  const text = label ?? PRESENTATION.cta
-
-  if (!url) {
+  if (!url)
     return (
-      <div className="flex flex-col items-start gap-2">
-        <GlowButton variant={variant} disabled>
-          {text}
-          <Arrow />
-        </GlowButton>
-        <span className="pl-1 text-xs text-mist">Lien bientôt disponible</span>
-      </div>
+      <span className="inline-flex flex-col items-center gap-2">
+        <Bracket size={size} disabled>
+          {label}
+        </Bracket>
+        {note && <span className="text-[11px] uppercase tracking-[0.28em] text-smoke">Lien bientôt disponible</span>}
+      </span>
     )
-  }
   return (
-    <GlowButton variant={variant} href={url} external>
-      {text}
-      <Arrow />
-      <span className="sr-only">(ouvre un site externe dans un nouvel onglet)</span>
-    </GlowButton>
+    <Bracket size={size} href={url} external>
+      {label}
+      <span className="sr-only"> (site externe, nouvel onglet)</span>
+    </Bracket>
   )
 }

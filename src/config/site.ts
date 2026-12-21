@@ -1,45 +1,40 @@
 /**
  * ─────────────────────────────────────────────────────────────
  *  CONFIGURATION CENTRALE DU SITE
- *  Tout ce qui doit être personnalisé se trouve ici.
  * ─────────────────────────────────────────────────────────────
  */
 
 /**
- * Lien externe de destination.
- * Laisser vide tant que l'URL définitive n'est pas connue :
- * les boutons d'accès restent alors désactivés.
- * Seules les URL en https:// sont acceptées.
+ * Lien externe de destination. Vide = boutons d'accès désactivés.
+ * Seules les URL en https:// sont acceptées. Ne jamais inventer cette URL.
  */
 export const EXTERNAL_URL = "";
 
-/** Nom affiché de la marque (texte, pas de logo tiers). */
-export const BRAND_NAME = "NOCTA";
+/** Marque fictive de l'univers. */
+export const BRAND = { name: "Jade Noir", short: "JN", tagline: "Maison de jeu fictive" };
 
 /**
- * Logo de la destination externe (section présentation).
- * Chemin vers un fichier placé dans /public, ex. "/logo-partenaire.svg".
- * N'utilisez un logo tiers que si vous avez l'autorisation de son titulaire.
- * Vide = emplacement réservé affiché.
+ * Logo de la destination externe (section « Accès »), fichier placé dans /public.
+ * N'utilisez un logo tiers qu'avec l'autorisation de son titulaire. Vide = emplacement réservé.
  */
 export const PARTNER_LOGO_SRC = "";
 export const PARTNER_LOGO_ALT = "Logo du partenaire";
 
-/** Textes de la section présentation (à adapter, sans promesse de gain). */
-export const PRESENTATION = {
-  eyebrow: "Destination",
-  title: "Une plateforme de divertissement en ligne.",
+/** Textes de la section accès — sans promesse de gain. */
+export const ACCESS = {
+  title: ["La table", "est mise."],
   description:
-    "Ce bouton vous redirige vers un site tiers indépendant, soumis à ses propres conditions d'utilisation et à sa propre politique de confidentialité. Vérifiez que son accès est légal dans votre pays avant de continuer.",
-  cta: "Accéder au site",
+    "Le bouton ci-dessous mène à une plateforme tierce indépendante, avec ses propres conditions d'utilisation et sa propre politique de confidentialité. Vérifiez que son accès est légal dans votre pays avant de continuer.",
+  cta: "Entrer",
+  /** Points d'information affichés sous le texte (à adapter). */
+  facts: ["Réservé aux personnes majeures", "Ouverture dans un nouvel onglet", "Aucune donnée collectée ici"],
 };
 
-/** Âge minimum affiché dans les mentions. */
 export const MIN_AGE = 18;
 
-/** Ressource d'aide affichée dans le bandeau de jeu responsable. */
+/** Ressource d'aide du bandeau « jeu responsable » (à adapter selon le pays visé). */
 export const HELP_RESOURCE = {
-  label: "Joueurs Info Service — 09 74 75 13 13 (appel non surtaxé)",
+  label: "Joueurs Info Service — 09 74 75 13 13",
   url: "https://www.joueurs-info-service.fr/",
 };
 

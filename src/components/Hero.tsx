@@ -2,151 +2,121 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 're
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useCapabilities } from '../hooks/useCapabilities'
-import { heroScroll } from './three/scrollState'
-import { StaticPhone } from './StaticPhone'
-import { SplitChars } from './SplitText'
+import { scrollState } from '../three/shared'
 import { ExternalCta } from './ExternalCta'
-import { BRAND_NAME, MIN_AGE } from '../config/site'
+import { MIN_AGE } from '../config/site'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const HeroScene = lazy(() => import('./three/HeroScene'))
+const loadScene = () => import('../three/HeroScene')
+const HeroScene = lazy(loadScene)
 
-export function Hero() {
+/** Fallback sans WebGL : composition à partir des rendus statiques. */
+function StillLife() {
+  return (
+    <div aria-hidden className="absolute inset-0">
+      <img src="art/roulette.webp" alt="" className="absolute left-1/2 top-[12%] w-[min(76vw,400px)] -translate-x-1/2 drop-shadow-[0_40px_80px_rgba(47,224,160,.25)] md:top-[9%]" />
+      <img src="art/chips.webp" alt="" className="absolute -left-[6%] top-[22%] hidden w-[26vw] max-w-[380px] -rotate-12 md:block" />
+      <img src="art/dice.webp" alt="" className="absolute -right-[4%] top-[18%] hidden w-[22vw] max-w-[320px] rotate-6 md:block" />
+      <img src="art/cards.webp" alt="" className="absolute bottom-[8%] right-[6%] hidden w-[18vw] max-w-[280px] -rotate-6 opacity-70 blur-[1px] md:block" />
+    </div>
+  )
+}
+
+export function Hero({ start }: { start: boolean }) {
   const caps = useCapabilities()
   const root = useRef<HTMLElement>(null)
   const [active, setActive] = useState(true)
-  const [ready, setReady] = useState(false)
+  const [fontsOk, setFontsOk] = useState(false)
   const use3D = caps.webgl
 
-  // Chargement différé de la scène 3D (après le premier rendu / au repos)
+  // Précharge le chunk 3D et les polices utilisées par les textures pendant le rideau
   useEffect(() => {
-    if (!use3D) return
-    const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 120))
-    const id = ric(() => setReady(true))
-    return () => (window.cancelIdleCallback ?? window.clearTimeout)(id as number)
+    if (use3D) loadScene()
+    Promise.all([
+      document.fonts.load('italic 600 40px "Fraunces Variable"'),
+      document.fonts.load('700 40px "Archivo Variable"'),
+    ]).finally(() => setFontsOk(true))
   }, [use3D])
 
-  // Pause du rendu WebGL quand la hero n'est plus visible
   useEffect(() => {
-    const el = root.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '80px' })
-    io.observe(el)
+    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '100px' })
+    if (root.current) io.observe(root.current)
     return () => io.disconnect()
   }, [])
 
   useLayoutEffect(() => {
+    if (!start) return
     const ctx = gsap.context(() => {
-      const chars = gsap.utils.toArray<HTMLElement>('[data-char]', root.current!)
-      if (caps.reducedMotion) {
-        gsap.set('[data-hero-fade]', { opacity: 1, y: 0 })
-        return
-      }
+      if (caps.reducedMotion) return
       gsap
         .timeline({ defaults: { ease: 'expo.out' } })
-        .from(chars, { yPercent: 115, rotate: 6, duration: 1.6, stagger: 0.035 }, 0.35)
-        .from('[data-hero-line2]', { yPercent: 110, skewY: 6, duration: 1.8 }, 0.6)
-        .fromTo('[data-hero-fade]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.4, stagger: 0.1 }, 0.9)
-        .from('[data-hero-line]', { scaleX: 0, duration: 1.8, transformOrigin: 'left' }, 0.8)
+        .from('[data-h-big] span', { yPercent: 105, duration: 1.7, stagger: 0.06 }, 0.55)
+        .from('[data-h-serif]', { yPercent: 110, opacity: 0, duration: 1.6 }, 0.85)
+        .from('[data-h-fade]', { y: 26, opacity: 0, duration: 1.3, stagger: 0.08 }, 1.1)
+        .from('[data-h-glow]', { opacity: 0, scale: 0.6, duration: 2.6 }, 0.2)
 
-      // Parallaxe de sortie
-      gsap.to('[data-hero-copy]', {
-        yPercent: -18,
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-      })
-      gsap.to('[data-hero-word]', {
-        xPercent: -12,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-      })
-      ScrollTrigger.create({
-        trigger: root.current,
-        start: 'top top',
-        end: 'bottom top',
-        onUpdate: (self) => {
-          heroScroll.progress = self.progress
-        },
-      })
+      const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true }
+      gsap.to('[data-h-copy]', { yPercent: 30, opacity: 0, ease: 'none', scrollTrigger: st })
+      gsap.to('[data-h-glow]', { yPercent: -30, opacity: 0.2, ease: 'none', scrollTrigger: st })
+      ScrollTrigger.create({ ...st, scrub: false, onUpdate: (s) => (scrollState.hero = s.progress) })
     }, root)
     return () => ctx.revert()
-  }, [caps.reducedMotion])
+  }, [start, caps.reducedMotion])
 
   return (
-    <section id="top" ref={root} className="relative h-[100svh] min-h-[640px] w-full overflow-hidden" aria-labelledby="hero-title">
-      {/* Profondeur d'arrière-plan */}
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_70%_45%,#1d1d20_0%,#0c0c0d_45%,#080808_75%)]" />
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.35] [background-image:linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
-      />
+    <section id="top" ref={root} className="relative h-[100svh] min-h-[640px] overflow-hidden" aria-labelledby="hero-title">
+      {/* Profondeur : halo émeraude, faisceau, grille de table */}
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_30%,#0a2a1d_0%,#050b08_55%,#040605_80%)]" />
+      <div data-h-glow aria-hidden className="absolute left-1/2 top-[8%] h-[70vh] w-[90vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(47,224,160,.22),transparent)] blur-2xl" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-[60vh] bg-[conic-gradient(from_180deg_at_50%_0%,transparent_160deg,rgba(255,241,214,.07)_180deg,transparent_200deg)]" />
+      <div aria-hidden className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(239,234,224,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(239,234,224,.035)_1px,transparent_1px)] [background-size:80px_80px] [mask-image:radial-gradient(ellipse_at_50%_60%,black_10%,transparent_65%)]" />
 
-      {/* Wordmark géant */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[-4vw] select-none overflow-hidden">
-        <p
-          data-hero-word
-          className="whitespace-nowrap text-center text-[31vw] font-bold leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.07)]"
-        >
-          {BRAND_NAME}
-        </p>
-      </div>
-
-      {/* Scène 3D ou fallback */}
       <div className="absolute inset-0">
-        {use3D && ready ? (
-          <Suspense fallback={null}>
-            <HeroScene quality={caps.small || caps.coarse ? 'low' : 'high'} reducedMotion={caps.reducedMotion} active={active} />
-          </Suspense>
-        ) : !use3D ? (
-          <StaticPhone animate={!caps.reducedMotion} />
-        ) : null}
+        {use3D ? (
+          start && fontsOk ? (
+            <Suspense fallback={null}>
+              <HeroScene quality={caps.small || caps.coarse ? 'low' : 'high'} reducedMotion={caps.reducedMotion} active={active} />
+            </Suspense>
+          ) : null
+        ) : (
+          <StillLife />
+        )}
       </div>
 
-      {/* Vignette */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(8,8,8,.85)_100%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38vh] bg-gradient-to-b from-transparent via-ink/70 to-ink" />
 
       {/* Texte */}
-      <div
-        data-hero-copy
-        className="pointer-events-none relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-[max(env(safe-area-inset-bottom),2.5rem)] md:justify-center md:px-8 md:pb-0"
-      >
-        <div className="pointer-events-auto max-w-[40rem]">
-          <p data-hero-fade className="mb-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.42em] text-white/60">
-            <span data-hero-line className="block h-px w-10 bg-white/50" />
-            Expérience immersive
-          </p>
-          <h1 id="hero-title" className="text-[clamp(2.9rem,9.5vw,7.6rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
-            <SplitChars text="L'écran," className="block" />
-            <span className="block overflow-hidden pb-[0.12em]">
-              <span data-hero-line2 className="inline-block font-serif font-normal italic tracking-[-0.02em] text-chrome pr-[0.08em]">
-                autrement.
-              </span>
+      <div data-h-copy className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-end px-5 pb-[max(env(safe-area-inset-bottom),2.2rem)] text-center md:pb-[8vh]">
+        <p data-h-fade className="eyebrow mb-4 md:mb-6">Maison de jeu · Univers fictif</p>
+        <h1 id="hero-title" className="w-full">
+          <span data-h-big className="display block overflow-hidden text-[clamp(4.6rem,19vw,12.5rem)] [text-shadow:0_0_80px_rgba(47,224,160,.25)]">
+            <span className="text-metal inline-block pb-[0.04em]">La nuit</span>
+          </span>
+          <span className="block overflow-hidden pb-[0.15em]">
+            <span data-h-serif className="serif-i inline-block -mt-[0.1em] text-[clamp(2rem,5.6vw,4.8rem)] leading-none text-ivory/90">
+              se joue en <span className="text-jade pr-[0.05em]">émeraude</span>
             </span>
-          </h1>
-          <p data-hero-fade className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/60 md:text-base">
-            Une interface pensée comme un objet : précise, lumineuse, sans détour.
-          </p>
-          <div data-hero-fade className="mt-8 flex flex-wrap items-start gap-3">
-            <ExternalCta />
-            <a
-              href="#experience"
-              className="glass group inline-flex min-h-[52px] items-center gap-2 rounded-full px-6 text-[15px] text-white/80 transition-colors hover:text-white"
-            >
-              Découvrir
-              <span className="inline-block transition-transform duration-500 group-hover:translate-y-0.5">↓</span>
-            </a>
-          </div>
+          </span>
+        </h1>
+        <p data-h-fade className="mx-auto mt-3 max-w-[22rem] text-[15px] leading-relaxed text-ivory/60 md:mt-5 md:text-base">
+          Une maison de jeu imaginaire, faite de laque noire, de feutre vert et de métal poli.
+        </p>
+        <div data-h-fade className="pointer-events-auto mt-6 flex md:mt-7 flex-wrap items-start justify-center gap-3">
+          <ExternalCta size="lg" />
+          <a href="#salons" className="group hidden h-16 sm:inline-flex items-center gap-3 rounded-[14px] px-6 text-sm font-semibold uppercase tracking-[0.24em] text-ivory/70 transition-colors hover:text-ivory">
+            Explorer
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-ivory/20 transition-transform duration-500 group-hover:translate-y-1">↓</span>
+          </a>
         </div>
       </div>
 
-      {/* Indicateurs bas */}
-      <div data-hero-fade className="pointer-events-none absolute bottom-6 right-5 z-10 hidden items-center gap-4 text-[11px] uppercase tracking-[0.3em] text-white/40 md:right-8 md:flex">
-        <span>{MIN_AGE}+ uniquement</span>
-        <span className="h-px w-8 bg-white/25" />
-        <span>Défiler</span>
+      {/* Coins */}
+      <div data-h-fade className="pointer-events-none absolute bottom-6 left-8 z-10 hidden text-[11px] uppercase tracking-[0.3em] text-ivory/40 md:block">
+        <span className="serif-i normal-case tracking-normal text-gold">N° 37</span> — cases sur la roue
+      </div>
+      <div data-h-fade className="pointer-events-none absolute bottom-6 right-8 z-10 hidden text-[11px] uppercase tracking-[0.3em] text-ivory/40 md:block">
+        {MIN_AGE}+ · Jeu responsable
       </div>
     </section>
   )
