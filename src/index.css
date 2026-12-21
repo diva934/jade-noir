@@ -269,3 +269,13 @@
   .joue > *, .joue ul > li, .pouls, .reflet::after, .brille::after, .eyebrow::before { animation: none !important; }
 }
 @keyframes flotte { 50% { transform: translateY(-6px) rotate(-2deg); } }
+
+/* Objets du haut de page : flottement d'origine */
+@keyframes hero-bob {
+  0%, 100% { transform: translate3d(0, -10px, 0) rotate(-3deg); }
+  50% { transform: translate3d(0, 12px, 0) rotate(4deg); }
+}
+@keyframes hero-drift {
+  0%, 100% { transform: translate3d(0, -6px, 0) rotate(-0.6deg); }
+  50% { transform: translate3d(0, 8px, 0) rotate(0.6deg); }
+}
