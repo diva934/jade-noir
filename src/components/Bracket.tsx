@@ -37,15 +37,15 @@ export function Bracket(props: Props) {
 
   const inner = (
     <>
-      <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: 'radial-gradient(120px circle at var(--mx,50%) 50%, rgb(var(--acc) / .3), transparent 70%)' }} />
-      <span aria-hidden className="relative text-[rgb(var(--acc))] transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5">›</span>
+      <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100" style={{ background: 'radial-gradient(120px circle at var(--mx,50%) 50%, rgb(var(--acc) / .3), transparent 70%)' }} />
+      <span aria-hidden className="relative text-[rgb(var(--acc))] transition-transform duration-200 ease-out-expo group-hover:translate-x-1.5">›</span>
       <span className="display relative !leading-none tracking-[0.02em]" style={{ fontStretch: '72%', fontWeight: 800 }}>
         {children}
       </span>
-      <span aria-hidden className="relative text-[rgb(var(--acc))] transition-transform duration-500 ease-out-expo group-hover:-translate-x-1.5">‹</span>
+      <span aria-hidden className="relative text-[rgb(var(--acc))] transition-transform duration-200 ease-out-expo group-hover:-translate-x-1.5">‹</span>
     </>
   )
-  const cls = `group relative isolate inline-flex select-none items-center justify-center overflow-hidden rounded-[14px] border transition-[box-shadow,border-color,color] duration-500 ${pad} ${look} ${disabled ? 'cursor-not-allowed opacity-40 saturate-0' : ''} ${className}`
+  const cls = `group relative isolate inline-flex select-none items-center justify-center overflow-hidden rounded-[14px] border transition-[box-shadow,border-color,color] duration-200 ${pad} ${look} ${disabled ? 'cursor-not-allowed opacity-40 saturate-0' : tone === 'neon' ? 'reflet' : ''} ${className}`
   const shared = { onPointerMove: move, onPointerLeave: leave, style: { x, y, ['--acc' as string]: ACC[accent] }, whileTap: disabled ? undefined : { scale: 0.96 }, className: cls }
 
   if (props.href)

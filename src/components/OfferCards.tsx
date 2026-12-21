@@ -70,6 +70,8 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
   }
 
   const info = open !== null ? card.secondary?.[open]?.info : undefined
+  /** décalage d'apparition des éléments internes (45 ms par cran) */
+  const d = (n: number) => ({ ['--i' as string]: index * 2 + n })
 
   return (
     <div className="flex h-full flex-col items-center gap-5">
@@ -77,12 +79,8 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
         ref={ref}
         onPointerMove={move}
         onPointerLeave={leave}
-        initial={{ opacity: 0, y: 90, scale: 0.96 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 1.3, delay: index * 0.14, ease: [0.16, 1, 0.3, 1] }}
         style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200, ['--acc' as string]: t.acc }}
-        className="group relative w-full flex-1 rounded-[34px] p-[2px] pb-[7px] shadow-[0_40px_90px_-30px_rgb(var(--acc)/0.55),0_0_0_1px_rgb(var(--acc)/0.15)] transition-shadow duration-700 [background:linear-gradient(180deg,rgb(var(--acc)/0.95),rgb(var(--acc)/0.28)_38%,rgb(var(--acc)/0.4)_80%,rgb(var(--acc)/0.95))] hover:shadow-[0_50px_120px_-30px_rgb(var(--acc)/0.8),0_0_0_1px_rgb(var(--acc)/0.4)]"
+        className="group relative w-full flex-1 rounded-[34px] p-[2px] pb-[7px] shadow-[0_40px_90px_-30px_rgb(var(--acc)/0.55),0_0_0_1px_rgb(var(--acc)/0.15)] transition-shadow duration-300 [background:linear-gradient(180deg,rgb(var(--acc)/0.95),rgb(var(--acc)/0.28)_38%,rgb(var(--acc)/0.4)_80%,rgb(var(--acc)/0.95))] hover:shadow-[0_50px_120px_-30px_rgb(var(--acc)/0.8),0_0_0_1px_rgb(var(--acc)/0.4)]"
       >
         <article className={`relative isolate h-full overflow-hidden rounded-[32px] ${t.bg}`} aria-labelledby={`${card.id}-title`}>
           {/* halos & bokeh */}
@@ -110,7 +108,7 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
           </div>
 
           {card.badge && (
-            <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-black/30 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-snow backdrop-blur-md md:right-5 md:top-5">
+            <span style={d(0)} className="rv absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-black/30 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-snow backdrop-blur-md md:right-5 md:top-5">
               {card.badge.icon && <Icon name={card.badge.icon} className="h-3.5 w-3.5" />}
               {card.badge.label}
             </span>
@@ -118,12 +116,12 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
 
           <div className="flex flex-col items-center px-5 pb-8 pt-14 text-center sm:px-8 md:pb-10 md:pt-12">
             {/* Logo */}
-            <div className="grid min-h-[120px] place-items-center transition-transform duration-700 ease-out-expo group-hover:-translate-y-1 group-hover:scale-[1.03] md:min-h-[136px]">
+            <div style={d(1)} className="rv grid min-h-[120px] place-items-center transition-transform duration-500 ease-out-expo group-hover:-translate-y-1 group-hover:scale-[1.03] md:min-h-[136px]">
               <Logo card={card} />
             </div>
 
             {/* Accroche */}
-            <h3 id={`${card.id}-title`} className="mt-4 flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <h3 id={`${card.id}-title`} style={d(2)} className="rv mt-4 flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2">
               <span className="flex items-baseline gap-3 font-black uppercase leading-none tracking-[-0.035em]" style={{ fontStretch: '100%' }}>
                 <span className={`bg-clip-text text-[clamp(2.7rem,5.2vw,4.1rem)] text-transparent ${t.text} [filter:drop-shadow(0_0_18px_rgb(var(--acc)/0.45))]`} style={{ WebkitBackgroundClip: 'text' }}>
                   {card.headline.accent}
@@ -141,7 +139,7 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
               style={{ gridTemplateColumns: `repeat(${card.columns.length}, minmax(0, auto))` }}
             >
               {card.columns.map((c, i) => (
-                <div key={i} className={`flex min-w-0 flex-col items-center gap-2 px-2.5 py-1 sm:flex-row sm:gap-3 sm:px-6 ${i > 0 ? 'border-l border-white/15' : ''}`}>
+                <div key={i} style={d(3 + i)} className={`rv flex min-w-0 flex-col items-center gap-2 px-2.5 py-1 sm:flex-row sm:gap-3 sm:px-6 ${i > 0 ? 'border-l border-white/15' : ''}`}>
                   {c.icon && (
                     <span className="text-[rgb(var(--acc))] [filter:drop-shadow(0_0_8px_rgb(var(--acc)/0.7))]">
                       <Icon name={c.icon} className="h-6 w-6 sm:h-7 sm:w-7" />
@@ -158,7 +156,7 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
 
             {/* Pastilles */}
             {card.chips && card.chips.length > 0 && (
-              <ul className="mt-6 flex flex-wrap justify-center gap-2">
+              <ul style={d(6)} className="rv mt-6 flex flex-wrap justify-center gap-2">
                 {card.chips.map((c) => (
                   <li key={c} className="rounded-lg border border-white/15 bg-black/35 px-3 py-1.5 text-xs font-bold text-snow/90">
                     {c}
@@ -168,16 +166,16 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
             )}
 
             {/* Bouton principal */}
-            <div className="mt-8">
+            <div style={d(7)} className="rv mt-8">
               <ExternalCta size="lg" accent={t.accent} label={card.cta.label} url={card.cta.url || undefined} />
             </div>
 
             {/* Boutons secondaires */}
             {card.secondary && card.secondary.length > 0 && (
-              <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+              <div style={d(8)} className="rv mt-5 flex flex-wrap justify-center gap-2.5">
                 {card.secondary.map((s, i) => {
                   const cls =
-                    'inline-flex h-11 items-center gap-2 rounded-xl border border-white/20 bg-black/30 px-3 text-[13px] font-bold sm:px-4 sm:text-sm text-snow/90 backdrop-blur-sm transition-all duration-300 hover:border-[rgb(var(--acc)/0.8)] hover:text-snow hover:shadow-[0_0_20px_-4px_rgb(var(--acc)/0.8)]'
+                    'inline-flex h-11 items-center gap-2 rounded-xl border border-white/20 bg-black/30 px-3 text-[13px] font-bold sm:px-4 sm:text-sm text-snow/90 backdrop-blur-sm transition-all duration-200 hover:border-[rgb(var(--acc)/0.8)] hover:text-snow hover:shadow-[0_0_20px_-4px_rgb(var(--acc)/0.8)]'
                   const ext = safeHttps(s.url)
                   if (s.url)
                     return (
@@ -224,12 +222,12 @@ function Card({ card, index }: { card: OfferCard; index: number }) {
 
       {card.footnote &&
         (card.footnote.url ? (
-          <a href={card.footnote.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 text-[15px] font-semibold text-snow/55 transition-colors hover:text-snow">
+          <a href={card.footnote.url} target="_blank" rel="noopener noreferrer" style={d(9)} className="rv group inline-flex items-center gap-2 text-[15px] font-semibold text-snow/55 transition-colors hover:text-snow">
             {card.footnote.label}
-            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
           </a>
         ) : (
-          <p className="text-[15px] font-semibold text-snow/55">{card.footnote.label}</p>
+          <p style={d(9)} className="rv text-[15px] font-semibold text-snow/55">{card.footnote.label}</p>
         ))}
     </div>
   )

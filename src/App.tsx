@@ -1,9 +1,5 @@
-import { useCallback, useLayoutEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { domAnimation, LazyMotion } from 'framer-motion'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useSmoothScroll } from './hooks/useSmoothScroll'
-import { useCapabilities } from './hooks/useCapabilities'
 import { Intro } from './components/Intro'
 import { Cursor } from './components/Cursor'
 import { Sidebar, SIDEBAR_W } from './components/Sidebar'
@@ -16,32 +12,58 @@ import { Footer } from './components/Footer'
 import { Snow } from './components/Snow'
 import './three/shared'
 
-gsap.registerPlugin(ScrollTrigger)
-
-/** Apparitions génériques : [data-reveal] (fondu montant) et [data-lines] (lignes masquées). */
-function useReveals() {
-  useLayoutEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('[data-lines]').forEach((h) => {
-        gsap.from(h.querySelectorAll(':scope > span > span'), { yPercent: 110, rotate: 2, duration: 1.4, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true } })
-      })
-      ScrollTrigger.batch('[data-reveal]', {
-        start: 'top 88%',
-        once: true,
-        onEnter: (els) => gsap.from(els, { y: 40, opacity: 0, duration: 1.2, stagger: 0.08, ease: 'expo.out', overwrite: true }),
-      })
-    })
-    return () => ctx.revert()
-  }, [])
+/**
+ * Apparitions au défilement (style lekru) : chaque .rv reçoit .in dès qu'il entre à l'écran.
+ * Un élément découvert en défilant reçoit aussi .rv-go le temps du fondu (il garde ensuite ses transitions de survol).
+ * Une rangée qui défile sur le côté révèle toutes ses cartes avec la première.
+ */
+function useReveals(armed: boolean) {
+  useEffect(() => {
+    if (!armed) return
+    const known = new WeakSet<Element>()
+    const io = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        const el = e.target as HTMLElement
+        const atLoad = !known.has(el)
+        known.add(el)
+        if (!e.isIntersecting) return
+        io.unobserve(el)
+        if (!atLoad) {
+          const done = () => {
+            el.classList.remove('rv-go')
+            el.removeEventListener('transitionend', end)
+          }
+          const end = (ev: TransitionEvent) => ev.target === el && ev.propertyName === 'opacity' && done()
+          el.addEventListener('transitionend', end)
+          setTimeout(done, 1300)
+          el.classList.add('rv-go')
+        }
+        el.classList.add('in')
+        const row = el.parentElement
+        if (row && row.scrollWidth > row.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(row).overflowX))
+          row.querySelectorAll(':scope > .rv:not(.in)').forEach((f) => {
+            io.unobserve(f)
+            known.add(f)
+            f.classList.add('in')
+          })
+      }),
+    )
+    const arm = () => document.querySelectorAll('.rv:not(.in)').forEach((el) => io.observe(el))
+    arm()
+    // éléments ajoutés plus tard (panneaux, carrousel)
+    const mo = new MutationObserver(arm)
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      io.disconnect()
+      mo.disconnect()
+    }
+  }, [armed])
 }
 
 export default function App() {
-  const caps = useCapabilities()
   const [started, setStarted] = useState(false)
   const start = useCallback(() => setStarted(true), [])
-  useSmoothScroll(!caps.reducedMotion && !caps.coarse)
-  useReveals()
+  useReveals(started)
 
   return (
     <LazyMotion features={domAnimation} strict>

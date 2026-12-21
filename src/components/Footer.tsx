@@ -8,25 +8,25 @@ export function Footer() {
     <footer className="relative overflow-hidden px-4 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-10 md:px-8">
       {/* Jeu responsable */}
       <div id="aide" className="mx-auto mb-12 flex max-w-[1180px] scroll-mt-24 flex-col gap-5 rounded-3xl border border-electric/25 bg-[linear-gradient(120deg,rgba(53,191,255,.08),rgba(14,10,28,.9)_55%)] p-6 md:flex-row md:items-center md:p-8">
-        <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-electric/60 text-xl font-extrabold text-blue-grad">{MIN_AGE}+</span>
-        <div className="flex-1">
+        <span className="rv grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-electric/60 text-xl font-extrabold text-blue-grad">{MIN_AGE}+</span>
+        <div style={{ ['--i' as string]: 1 }} className="rv flex-1">
           <p className="text-lg font-extrabold">Jouer doit rester un loisir</p>
           <p className="mt-1 max-w-2xl text-[14.5px] leading-relaxed text-snow/60">
             Fixe-toi un budget et une durée avant de commencer, et ne cherche jamais à « te refaire ». Les sites proposent des limites de dépôt et l’auto-exclusion : sers-t’en.
           </p>
         </div>
-        <a href={HELP_RESOURCE.url} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-xl border border-electric/50 px-5 py-3 text-sm font-bold transition-colors hover:bg-electric/10">
+        <a href={HELP_RESOURCE.url} target="_blank" rel="noopener noreferrer" style={{ ['--i' as string]: 2 }} className="rv shrink-0 rounded-xl border border-electric/50 px-5 py-3 text-sm font-bold transition-colors duration-200 hover:bg-electric/10">
           {HELP_RESOURCE.label}
         </a>
       </div>
 
       <div className="relative mx-auto max-w-[1180px] rounded-3xl border border-snow/[0.06] bg-night/80 px-6 pb-6 pt-10 md:px-10">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div style={{ ['--i' as string]: 0 }} className="rv md:col-span-5">
             <Logo />
             <p className="mt-4 max-w-xs text-[14.5px] leading-relaxed text-snow/55">Les sites qu’on utilise, nos vidéos et la communauté {BRAND.name}, au même endroit.</p>
           </div>
-          <div className="md:col-span-2">
+          <div style={{ ['--i' as string]: 1 }} className="rv md:col-span-2">
             <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-snow/40">Le site</p>
             <ul className="space-y-2 text-[14.5px] text-snow/75">
               {[
@@ -40,7 +40,7 @@ export function Footer() {
               ))}
             </ul>
           </div>
-          <div className="md:col-span-3">
+          <div style={{ ['--i' as string]: 2 }} className="rv md:col-span-3">
             <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-snow/40">Officiel</p>
             <ul className="space-y-2 text-[14.5px] text-snow/75">
               {socials.map((s) => (
@@ -54,7 +54,7 @@ export function Footer() {
               ))}
             </ul>
           </div>
-          <div className="md:col-span-2">
+          <div style={{ ['--i' as string]: 3 }} className="rv md:col-span-2">
             <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-snow/40">Aide</p>
             <ul className="space-y-2 text-[14.5px] text-snow/75">
               <li><a href="#aide" className="hover:text-snow">Jeu responsable</a></li>

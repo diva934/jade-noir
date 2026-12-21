@@ -87,6 +87,7 @@
     border-radius: 99px;
     background: var(--color-neon);
     box-shadow: 0 0 12px var(--color-neon);
+    animation: pouls 1.8s infinite;
   }
 
   /* Texte blanc nacré */
@@ -206,10 +207,65 @@
 
 /* Objets du hero : flottement doux */
 @keyframes bob {
-  0%, 100% { transform: translate3d(0, -10px, 0) rotate(-3deg); }
-  50% { transform: translate3d(0, 12px, 0) rotate(4deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(-5deg); }
 }
 @keyframes drift {
-  0%, 100% { transform: translate3d(0, -6px, 0) rotate(-0.6deg); }
-  50% { transform: translate3d(0, 8px, 0) rotate(0.6deg); }
+  50% { transform: translate3d(0, -6px, 0) rotate(-0.8deg); }
 }
+
+/* ─────────────────────────────────────────────────────────────
+ *  Animations au défilement et micro-animations (style lekru)
+ * ───────────────────────────────────────────────────────────── */
+:root { --ease: cubic-bezier(.16, 1, .3, 1); }
+
+/* Apparition : fondu + léger glissement, décalé par --i (45 ms) */
+.rv {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+.rv.in { opacity: 1; transform: none; }
+/* pendant l'apparition, impose le fondu même si l'élément a sa propre transition de survol */
+.rv.rv-go {
+  transition: opacity .45s var(--ease), transform .45s var(--ease) !important;
+  transition-delay: calc(var(--i, 0) * 45ms) !important;
+}
+
+/* Menu latéral : les lignes arrivent une à une */
+@keyframes nav-arrive { from { opacity: 0; transform: translateX(-12px); } }
+.joue > * { animation: nav-arrive .4s var(--ease) both; animation-delay: calc(50ms + var(--k, 0) * 22ms); }
+.joue > *:nth-child(1) { --k: 0 } .joue > *:nth-child(2) { --k: 1 } .joue > *:nth-child(3) { --k: 2 }
+.joue > *:nth-child(4) { --k: 3 } .joue > *:nth-child(5) { --k: 4 } .joue > *:nth-child(6) { --k: 5 }
+.joue > *:nth-child(7) { --k: 6 } .joue > *:nth-child(8) { --k: 7 }
+.joue ul > li { animation: nav-arrive .4s var(--ease) both; animation-delay: calc(90ms + var(--k, 0) * 22ms); }
+
+/* Point qui pulse */
+@keyframes pouls { 0% { box-shadow: 0 0 0 0 rgba(245, 43, 156, .7); } 100% { box-shadow: 0 0 0 9px rgba(245, 43, 156, 0); } }
+.pouls { animation: pouls 1.8s infinite; }
+
+/* Reflet qui traverse un bouton */
+@keyframes reflet { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.reflet::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .14) 50%, transparent 65%);
+  transform: translateX(-120%); animation: reflet 3.6s ease-in-out infinite;
+}
+/* Brillance d'une étiquette */
+@keyframes tag-brille { 0%, 65% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+.brille { position: relative; overflow: hidden; }
+.brille::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%);
+  transform: translateX(-130%); animation: tag-brille 4s ease-in-out infinite;
+}
+
+/* Voile de chargement */
+@keyframes kl-entre { from { opacity: 0; } }
+@keyframes kl-souffle { 50% { filter: drop-shadow(0 0 34px rgba(245, 43, 156, .9)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .joue > *, .joue ul > li, .pouls, .reflet::after, .brille::after, .eyebrow::before { animation: none !important; }
+}
+@keyframes flotte { 50% { transform: translateY(-6px) rotate(-2deg); } }

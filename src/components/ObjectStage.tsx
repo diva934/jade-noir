@@ -31,26 +31,7 @@ export function ObjectStage({ start, reducedMotion }: { start: boolean; reducedM
     const el = root.current
     if (!el || !start) return
     const layers = gsap.utils.toArray<HTMLElement>('[data-depth]', el)
-    const ctx = gsap.context(() => {
-      // entrée
-      gsap.from(layers, {
-        opacity: 0,
-        scale: 0.6,
-        y: (i) => 120 + i * 10,
-        duration: reducedMotion ? 0.01 : 1.8,
-        stagger: 0.06,
-        ease: 'expo.out',
-        delay: 0.25,
-      })
-      if (reducedMotion) return
-      // parallaxe au défilement
-      layers.forEach((l) => {
-        const d = Number(l.dataset.depth)
-        gsap.to(l, { yPercent: -40 * d, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
-      })
-    }, el)
-
-    if (reducedMotion || matchMedia('(pointer: coarse)').matches) return () => ctx.revert()
+    if (reducedMotion || matchMedia('(pointer: coarse)').matches) return
     // parallaxe à la souris
     const movers = layers.map((l) => ({
       d: Number(l.dataset.depth),
@@ -68,14 +49,17 @@ export function ObjectStage({ start, reducedMotion }: { start: boolean; reducedM
     addEventListener('pointermove', move, { passive: true })
     return () => {
       removeEventListener('pointermove', move)
-      ctx.revert()
+      movers.forEach((m) => {
+        m.x(0)
+        m.y(0)
+      })
     }
   }, [start, reducedMotion])
 
   return (
     <div ref={root} aria-hidden className="pointer-events-none absolute inset-0 select-none" style={{ visibility: start ? 'visible' : 'hidden' }}>
       {/* Roulette centrale */}
-      <div data-depth="0.45" className="absolute left-1/2 top-[13%] z-[1] w-[min(92vw,640px)] -translate-x-1/2 sm:top-[8%] md:top-[5%] md:w-[min(38vw,540px)]">
+      <div data-depth="0.45" className="rv absolute left-1/2 top-[13%] z-[1] w-[min(92vw,640px)] -translate-x-1/2 sm:top-[8%] md:top-[5%] md:w-[min(38vw,540px)]">
         <div>
           <div className={reducedMotion ? '' : 'animate-[drift_7s_ease-in-out_infinite]'}>
             <div className="absolute inset-x-[8%] bottom-[2%] h-[30%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(245,43,156,.45),rgba(100,39,181,.25)_55%,transparent)] blur-2xl" />
@@ -84,12 +68,13 @@ export function ObjectStage({ start, reducedMotion }: { start: boolean; reducedM
         </div>
       </div>
 
-      {OBJECTS.map((o) => (
+      {OBJECTS.map((o, i) => (
         <div
           key={o.src}
           data-depth={o.depth}
-          className={`absolute left-[var(--mx)] top-[var(--my)] w-[var(--mw)] md:left-[var(--x)] md:top-[var(--y)] md:w-[var(--w)] ${o.mobile ? '' : 'hidden md:block'}`}
+          className={`rv absolute left-[var(--mx)] top-[var(--my)] w-[var(--mw)] md:left-[var(--x)] md:top-[var(--y)] md:w-[var(--w)] ${o.mobile ? '' : 'hidden md:block'}`}
           style={{
+            ['--i' as string]: i + 1,
             ['--x' as string]: `${o.x}%`,
             ['--y' as string]: `${o.y}%`,
             ['--w' as string]: `clamp(64px, ${o.w}vw, ${o.max}px)`,

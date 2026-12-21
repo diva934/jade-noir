@@ -9,7 +9,7 @@ export const SIDEBAR_W = 'lg:pl-[248px]'
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <a href="#top" className="group flex items-center gap-2.5" aria-label={`${BRAND.name}, haut de page`}>
-      <span className="relative grid h-9 w-9 place-items-center rounded-full border-2 border-dashed border-neon/70 bg-plum transition-transform duration-700 ease-out-expo group-hover:rotate-[200deg]">
+      <span className="relative grid h-9 w-9 place-items-center rounded-full border-2 border-dashed border-neon/70 bg-plum transition-transform duration-500 ease-out-expo group-hover:rotate-[200deg]">
         <span className="serif-i text-[15px] text-snow">{BRAND.short}</span>
       </span>
       {!compact && (
@@ -33,7 +33,7 @@ function Group({ label, aside, children }: { label: string; aside?: ReactNode; c
   )
 }
 
-function Item({ href, icon, label, tag, tagTone = 'violet', onNav, active }: { href: string; icon: IconName; label: string; tag?: string; tagTone?: 'pink' | 'blue' | 'violet'; onNav?: () => void; active?: boolean }) {
+function Item({ href, icon, label, tag, tagTone = 'violet', onNav, active, shine }: { href: string; icon: IconName; label: string; tag?: string; tagTone?: 'pink' | 'blue' | 'violet'; onNav?: () => void; active?: boolean; shine?: boolean }) {
   const tone = { pink: 'bg-neon/15 text-[#ff7cc8]', blue: 'bg-electric/15 text-electric', violet: 'bg-violet/30 text-violet-200' }[tagTone]
   const ext = /^https?:/.test(href)
   return (
@@ -42,11 +42,11 @@ function Item({ href, icon, label, tag, tagTone = 'violet', onNav, active }: { h
         href={href}
         onClick={onNav}
         {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        className={`flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[15px] font-medium transition-colors ${active ? 'border border-violet/70 bg-violet/25 text-snow' : 'text-snow/80 hover:bg-snow/[0.05] hover:text-snow'}`}
+        className={`flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-[15px] font-medium transition-colors duration-200 ${active ? 'border border-violet/70 bg-violet/25 text-snow' : 'text-snow/80 hover:bg-snow/[0.05] hover:text-snow'}`}
       >
         <Icon name={icon} className="h-[18px] w-[18px] shrink-0 text-snow/60" />
         <span className="min-w-0 flex-1 truncate">{label}</span>
-        {tag && <span className={`shrink-0 rounded-md px-2 py-0.5 text-[11.5px] font-semibold ${tone}`}>{tag}</span>}
+        {tag && <span className={`${shine ? 'brille ' : ''}shrink-0 rounded-md px-2 py-0.5 text-[11.5px] font-semibold ${tone}`}>{tag}</span>}
       </a>
     </li>
   )
@@ -62,7 +62,7 @@ function NavContent({ onNav }: { onNav?: () => void }) {
 
       <Group label="À regarder">
         <Item href="#videos" icon="video" label="Vidéos" tag={videos.length ? undefined : 'Bientôt'} onNav={onNav} />
-        {promo && <Item href="#top" icon="gift" label={promo.prize} tag={promo.prizeSub ?? 'À gagner'} onNav={onNav} />}
+        {promo && <Item href="#top" icon="gift" label={promo.prize} tag={promo.prizeSub ?? 'À gagner'} shine onNav={onNav} />}
       </Group>
       {videos[0] && (
         <a href="#videos" onClick={onNav} className="mt-2 block shrink-0 overflow-hidden rounded-xl border border-snow/10 bg-snow/[0.03] transition-colors hover:border-snow/25">
@@ -70,7 +70,7 @@ function NavContent({ onNav }: { onNav?: () => void }) {
             {videos[0].thumb && <img src={videos[0].thumb} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />}
             <span className="absolute bottom-2 left-2.5 flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.14em]">
               <span className="grid h-7 w-7 place-items-center rounded-full border border-snow/70 bg-ink/50">▶</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-neon" /> Dernière vidéo
+              <span className="pouls h-1.5 w-1.5 rounded-full bg-neon" /> Dernière vidéo
             </span>
           </div>
           <p className="line-clamp-2 px-3 py-2.5 text-[13px] font-semibold leading-snug">{videos[0].title}</p>
@@ -127,27 +127,21 @@ export function Sidebar({ show }: { show: boolean }) {
   return (
     <>
       {/* Desktop */}
-      <m.aside
-        initial={{ x: -260 }}
-        animate={show ? { x: 0 } : {}}
-        transition={{ duration: 1.1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      <aside
         className="fixed inset-y-0 left-0 z-[70] hidden w-[248px] flex-col border-r border-snow/[0.07] bg-[#0b0914]/95 backdrop-blur-xl lg:flex"
         aria-label="Menu"
       >
         <div className="flex h-16 shrink-0 items-center px-5">
           <Logo />
         </div>
-        <nav data-lenis-prevent className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pb-5 [scrollbar-width:thin]">
+        <nav data-lenis-prevent className={`flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pb-5 [scrollbar-width:thin] ${show ? 'joue' : 'opacity-0'}`}>
           <NavContent />
         </nav>
-      </m.aside>
+      </aside>
 
       {/* Barre du haut */}
-      <m.header
-        initial={{ y: -70, opacity: 0 }}
-        animate={show ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 1.1, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-500 lg:left-[248px] ${scrolled ? 'border-b border-snow/[0.07] bg-ink/75 backdrop-blur-xl' : ''}`}
+      <header
+        className={`fixed inset-x-0 top-0 z-[60] transition-[background-color,border-color,opacity] duration-300 lg:left-[248px] ${show ? 'opacity-100' : 'opacity-0'} ${scrolled ? 'border-b border-snow/[0.07] bg-ink/75 backdrop-blur-xl' : ''}`}
       >
         <div className="flex h-16 items-center justify-between gap-3 px-3 pt-[env(safe-area-inset-top)] md:px-7">
           <div className="flex items-center gap-3">
@@ -170,7 +164,7 @@ export function Sidebar({ show }: { show: boolean }) {
             <ExternalCta note={false} className="!h-11 !px-5 !text-base" />
           </div>
         </div>
-      </m.header>
+      </header>
 
       {/* Tiroir mobile */}
       <AnimatePresence>
@@ -182,7 +176,7 @@ export function Sidebar({ show }: { show: boolean }) {
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="fixed inset-y-0 left-0 z-[90] flex w-[min(86vw,300px)] flex-col bg-[#0b0914] lg:hidden"
               aria-label="Menu"
               role="dialog"
@@ -194,7 +188,7 @@ export function Sidebar({ show }: { show: boolean }) {
                   <Icon name="close" className="h-4 w-4" stroke={2} />
                 </button>
               </div>
-              <nav data-lenis-prevent className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pb-[max(env(safe-area-inset-bottom),1.25rem)]">
+              <nav data-lenis-prevent className="joue flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pb-[max(env(safe-area-inset-bottom),1.25rem)]">
                 <NavContent onNav={close} />
               </nav>
             </m.aside>

@@ -1,49 +1,37 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
+import { useEffect, useState } from 'react'
 import { BRAND } from '../config/site'
 
-/** Rideau d'entrée : jeton qui se retourne, filet doré, ouverture en deux volets. */
+/**
+ * Voile de chargement (style lekru) : logo qui respire, puis fondu rapide (240 ms)
+ * dès que les polices sont prêtes, 900 ms au plus.
+ */
 export function Intro({ onDone }: { onDone: () => void }) {
-  const root = useRef<HTMLDivElement>(null)
-  const [gone, setGone] = useState(false)
+  const [phase, setPhase] = useState<'on' | 'out' | 'gone'>('on')
 
-  useLayoutEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setGone(true)
+  useEffect(() => {
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
       onDone()
-      return
+      setPhase('out')
+      setTimeout(() => setPhase('gone'), 240)
     }
-    const ctx = gsap.context(() => {
-      gsap
-        .timeline({ onComplete: () => setGone(true) })
-        .from('[data-i-chip]', { rotateY: -540, scale: 0.4, opacity: 0, duration: 1.1, ease: 'expo.out' })
-        .from('[data-i-word] span', { yPercent: 110, stagger: 0.04, duration: 0.8, ease: 'expo.out' }, 0.25)
-        .from('[data-i-line]', { scaleX: 0, duration: 0.9, ease: 'expo.inOut' }, 0.3)
-        .to('[data-i-content]', { opacity: 0, y: -20, duration: 0.45, ease: 'power2.in' }, 1.25)
-        .add(onDone, 1.35)
-        .to('[data-i-top]', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, 1.35)
-        .to('[data-i-bot]', { yPercent: 100, duration: 1.1, ease: 'expo.inOut' }, 1.35)
-    }, root)
-    return () => ctx.revert()
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish()
+    Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 900))]).then(() => setTimeout(finish, 60))
+    const safety = setTimeout(finish, 3000)
+    return () => clearTimeout(safety)
   }, [onDone])
 
-  if (gone) return null
+  if (phase === 'gone') return null
   return (
-    <div ref={root} className="fixed inset-0 z-[150]" aria-hidden>
-      <div data-i-top className="absolute inset-x-0 top-0 h-1/2 bg-ink" />
-      <div data-i-bot className="absolute inset-x-0 bottom-0 h-1/2 bg-ink" />
-      <div data-i-content className="absolute inset-0 flex flex-col items-center justify-center gap-6">
-        <div data-i-chip className="grid h-20 w-20 place-items-center rounded-full border-[3px] border-dashed border-neon/80 bg-plum shadow-[0_0_60px_rgba(245,43,156,.35)]" style={{ transformStyle: 'preserve-3d' }}>
+    <div className={`fixed inset-0 z-[150] bg-ink transition-opacity duration-[240ms] ${phase === 'out' ? 'opacity-0' : 'opacity-100'}`} aria-hidden>
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 animate-[kl-entre_.3s_ease_both]">
+        <div className="grid h-20 w-20 place-items-center rounded-full border-[3px] border-dashed border-neon/80 bg-plum shadow-[0_0_60px_rgba(245,43,156,.35)] animate-[kl-souffle_1.6s_ease-in-out_infinite]">
           <span className="serif-i text-3xl text-snow">{BRAND.short}</span>
         </div>
-        <div data-i-word className="display flex overflow-hidden text-2xl tracking-[0.3em] text-snow">
-          {[...BRAND.name.toUpperCase()].map((c, i) => (
-            <span key={i} className="inline-block whitespace-pre">
-              {c}
-            </span>
-          ))}
-        </div>
-        <div data-i-line className="rule w-48" />
+        <div className="display flex overflow-hidden text-2xl tracking-[0.3em] text-snow">{BRAND.name.toUpperCase()}</div>
+        <div className="rule w-48" />
       </div>
     </div>
   )
